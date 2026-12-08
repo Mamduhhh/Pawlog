@@ -8,7 +8,7 @@ $home_url = BASE_URL . ($role_login ? $role_login . '/dashboard.php' : 'index.ph
 <nav class="navbar navbar-expand-lg navbar-dark navbar-pawlog shadow-sm no-print">
   <div class="container">
     <a class="navbar-brand d-flex align-items-center gap-2" href="<?= $home_url ?>">
-      <img src="<?= BASE_URL ?>assets/img/logo.png" alt="Logo PawLog" class="brand-logo-nav">
+      <img src="<?= BASE_URL ?>assets/img/logo-white.png" alt="Logo PawLog" width="26" height="26" class="brand-logo-nav">
       <span>PawLog</span>
     </a>
 

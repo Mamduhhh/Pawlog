@@ -166,23 +166,16 @@ a:hover {
   font-size: 1.4rem;
 }
 
-.stat-card-icon-lg {
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
-}
-
 .brand-logo-login {
-  width: 44px;
-  height: 44px;
+  width: 32px;
+  height: 32px;
   object-fit: contain;
 }
 
 .brand-logo-nav {
-  width: 28px;
-  height: 28px;
+  width: 26px;
+  height: 26px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
 }
 
 /* === Badge Semantik Tambahan === */
