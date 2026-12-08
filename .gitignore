@@ -1,0 +1,8 @@
+uploads/pets/*
+uploads/logs/*
+!uploads/pets/.gitkeep
+!uploads/logs/.gitkeep
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
