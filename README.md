@@ -253,7 +253,8 @@ pawlog/
 │   ├── packages.php        # CRUD katalog paket penitipan
 │   └── report.php          # Rekap pendapatan bulanan & fitur cetak laporan
 ├── assets/
-│   └── css/style.css       # Tema warna kustom Bootstrap 5, timeline, & @media print
+│   ├── css/style.css       # Tema warna kustom Bootstrap 5, timeline, & @media print
+│   └── img/logo.png        # Ikon logo resmi PawLog
 ├── caretaker/              # Modul khusus role Caretaker
 │   ├── care_logs.php       # CRUD log aktivitas harian + upload foto bukti
 │   ├── dashboard.php       # Kartu daftar hewan yang ditugaskan (confirmed/ongoing)

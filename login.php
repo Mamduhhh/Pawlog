@@ -48,8 +48,8 @@ require_once __DIR__ . '/includes/header.php';
     <div class="card p-3 p-md-4">
       <div class="card-body">
         <div class="text-center mb-4">
-          <div class="stat-card-icon mb-2">
-            <i class="bi bi-paw-fill"></i>
+          <div class="stat-card-icon stat-card-icon-lg mb-2">
+            <img src="<?= BASE_URL ?>assets/img/logo.png" alt="Logo PawLog" class="brand-logo-login">
           </div>
           <h1 class="h4 fw-bold mb-1">Login ke PawLog</h1>
           <p class="text-muted small mb-0">Masuk sebagai Admin, Caretaker, atau Owner.</p>
