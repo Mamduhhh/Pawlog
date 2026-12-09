@@ -70,7 +70,7 @@ require_once __DIR__ . '/../includes/header.php';
     <tr>
       <td class="meta-label">Periode Laporan</td>
       <td class="meta-sep">:</td>
-      <td class="meta-val"><strong><?= e($nama_bulan[$bulan]) ?> <?= $tahun ?></strong> (Berdasarkan Tanggal Mulai)</td>
+      <td class="meta-val"><strong><?= e($nama_bulan[$bulan]) ?> <?= $tahun ?></strong></td>
       <td class="meta-label">Jumlah Transaksi</td>
       <td class="meta-sep">:</td>
       <td class="meta-val"><strong><?= count($daftar_transaksi) ?> Transaksi</strong></td>
@@ -90,7 +90,7 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3 no-print">
   <div>
     <h1 class="h3 fw-bold mb-1">Rekap Transaksi Bulanan</h1>
-    <p class="text-muted mb-0">Filter berdasarkan tanggal mulai penitipan (<code>start_date</code>) untuk status terkonfirmasi, berjalan, dan selesai.</p>
+    <p class="text-muted mb-0">Ringkasan transaksi dan pendapatan penitipan hewan per periode bulan.</p>
   </div>
   <button type="button" onclick="window.print()" class="btn btn-dark">
     <i class="bi bi-printer me-1"></i>Cetak Laporan
@@ -149,7 +149,7 @@ require_once __DIR__ . '/../includes/header.php';
   <div class="card-body p-0">
     <?php if (empty($daftar_transaksi)): ?>
       <div class="p-4 text-center text-muted print-empty">
-        Tidak ada transaksi valid (confirmed/ongoing/completed) pada bulan <?= e($nama_bulan[$bulan]) ?> <?= $tahun ?>.
+        Belum ada data transaksi pada periode <?= e($nama_bulan[$bulan]) ?> <?= $tahun ?>.
       </div>
     <?php else: ?>
       <div class="table-responsive print-table-wrap">
