@@ -286,14 +286,30 @@ a:hover {
 }
 
 /* === Styling Khusus Cetak Laporan === */
-.print-header {
+.print-header,
+.print-signature {
   display: none;
 }
 
 @media print {
+  @page {
+    size: A4 portrait;
+    margin: 14mm 12mm;
+  }
+
   body {
     background-color: #ffffff !important;
     color: #000000 !important;
+    font-size: 10pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  main.container {
+    max-width: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
   }
 
   .no-print,
@@ -303,20 +319,165 @@ a:hover {
     display: none !important;
   }
 
+  /* Kop Surat Resmi */
   .print-header {
     display: block !important;
-    border-bottom: 2px solid #000000;
-    padding-bottom: 12px;
-    margin-bottom: 20px;
+    margin-bottom: 14px;
   }
 
-  .card {
+  .print-letterhead {
+    display: flex !important;
+    align-items: center;
+    gap: 14px;
+    border-bottom: 3px double #000000;
+    padding-bottom: 10px;
+    margin-bottom: 14px;
+  }
+
+  .print-logo {
+    width: 48px !important;
+    height: 48px !important;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .print-brand {
+    font-size: 15pt;
+    font-weight: 800;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    color: #000000;
+  }
+
+  .print-project-title {
+    font-size: 10.5pt;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 2px;
+    color: #000000;
+  }
+
+  .print-subtitle {
+    font-size: 8.5pt;
+    color: #333333;
+    margin-top: 2px;
+  }
+
+  .print-doc-title {
+    text-align: center;
+    font-size: 11.5pt;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-decoration: underline;
+    margin-bottom: 12px;
+  }
+
+  .print-meta-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 9pt;
+    margin-bottom: 12px;
+  }
+
+  .print-meta-table td {
+    padding: 2px 4px;
+    border: none !important;
+    vertical-align: top;
+  }
+
+  .print-meta-table .meta-label {
+    width: 16%;
+    color: #333333;
+  }
+
+  .print-meta-table .meta-sep {
+    width: 2%;
+  }
+
+  .print-meta-table .meta-val {
+    width: 32%;
+  }
+
+  /* Tabel Data Transaksi */
+  .print-card {
+    border: none !important;
     box-shadow: none !important;
-    border: 1px solid #cccccc !important;
+    border-radius: 0 !important;
+    background: transparent !important;
   }
 
-  .table th,
-  .table td {
-    border-color: #333333 !important;
+  .print-empty {
+    border: 1px solid #222222 !important;
+    color: #000000 !important;
+  }
+
+  .print-table-wrap {
+    overflow: visible !important;
+  }
+
+  .report-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    font-size: 8.8pt !important;
+  }
+
+  .report-table th,
+  .report-table td {
+    border: 1px solid #222222 !important;
+    padding: 6px 7px !important;
+    color: #000000 !important;
+    vertical-align: middle !important;
+  }
+
+  .report-table thead.table-dark th {
+    --bs-table-bg: #e9ecef;
+    background-color: #e9ecef !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+  }
+
+  .report-table tfoot tr,
+  .report-table tfoot td {
+    --bs-table-bg: #f4f5f7;
+    background-color: #f4f5f7 !important;
+    color: #000000 !important;
+    font-weight: 700 !important;
+    font-size: 9.2pt !important;
+  }
+
+  .report-table .badge {
+    background: transparent !important;
+    color: #000000 !important;
+    border: 1px solid #444444 !important;
+    border-radius: 4px !important;
+    padding: 2px 6px !important;
+    font-size: 8pt !important;
+    font-weight: 600 !important;
+  }
+
+  .report-table tr {
+    page-break-inside: avoid;
+  }
+
+  /* Blok Tanda Tangan Kanan Bawah */
+  .print-signature {
+    display: flex !important;
+    justify-content: flex-end;
+    margin-top: 28px;
+    page-break-inside: avoid;
+    font-size: 9.5pt;
+  }
+
+  .print-signature-box {
+    width: 230px;
+    text-align: center;
+  }
+
+  .print-signature-name {
+    font-weight: 700;
+    border-bottom: 1px solid #000000;
+    padding-bottom: 2px;
+    display: inline-block;
+    min-width: 170px;
   }
 }

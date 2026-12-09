@@ -43,20 +43,47 @@ foreach ($daftar_transaksi as $trx) {
     $total_pendapatan += (float)$trx['total_price'];
 }
 
+$tanggal_cetak = date('d') . ' ' . $nama_bulan[(int)date('n')] . ' ' . date('Y');
+
 $judul_halaman = 'Rekap Transaksi Bulanan';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
-<!-- Kop Laporan Cetak (Tampil saat Print / Simpan PDF) -->
+<!-- Kop Laporan Resmi (Hanya Tampil saat Print / Simpan PDF) -->
 <div class="print-header">
-  <h2 class="h4 fw-bold mb-1">PawLog</h2>
-  <p class="fw-semibold mb-1">
-    Rancang Bangun Sistem Pemantauan Perawatan Hewan Peliharaan Berbasis Web Menggunakan Log Aktivitas Terstruktur
-  </p>
-  <div class="small">
-    Laporan Rekap Transaksi Bulanan &mdash; Periode: <strong><?= e($nama_bulan[$bulan]) ?> <?= $tahun ?></strong>
-    (Berdasarkan Tanggal Mulai Penitipan)
+  <div class="print-letterhead">
+    <img src="<?= BASE_URL ?>assets/img/logo.png" alt="Logo PawLog" width="48" height="48" class="print-logo">
+    <div class="print-letterhead-text">
+      <div class="print-brand">PAWLOG</div>
+      <div class="print-project-title">
+        Rancang Bangun Sistem Pemantauan Perawatan Hewan Peliharaan Berbasis Web Menggunakan Log Aktivitas Terstruktur
+      </div>
+      <div class="print-subtitle">
+        Sistem Informasi Manajemen Penitipan &amp; Pemantauan Log Aktivitas Perawatan Hewan
+      </div>
+    </div>
   </div>
+
+  <div class="print-doc-title">LAPORAN REKAPITULASI TRANSAKSI BULANAN</div>
+
+  <table class="print-meta-table">
+    <tr>
+      <td class="meta-label">Periode Laporan</td>
+      <td class="meta-sep">:</td>
+      <td class="meta-val"><strong><?= e($nama_bulan[$bulan]) ?> <?= $tahun ?></strong> (Berdasarkan Tanggal Mulai)</td>
+      <td class="meta-label">Jumlah Transaksi</td>
+      <td class="meta-sep">:</td>
+      <td class="meta-val"><strong><?= count($daftar_transaksi) ?> Transaksi</strong></td>
+    </tr>
+    <tr>
+      <td class="meta-label">Cakupan Status</td>
+      <td class="meta-sep">:</td>
+      <td class="meta-val">Terkonfirmasi, Sedang Dirawat, Selesai</td>
+      <td class="meta-label">Total Pendapatan</td>
+      <td class="meta-sep">:</td>
+      <td class="meta-val"><strong><?= rupiah($total_pendapatan) ?></strong></td>
+    </tr>
+  </table>
 </div>
 
 <!-- Header & Kontrol Filter (Disembunyikan saat Print) -->
@@ -98,8 +125,8 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 </div>
 
-<!-- Ringkasan & Tabel Transaksi -->
-<div class="row g-3 mb-4">
+<!-- Kartu Ringkasan Web (Disembunyikan saat Print karena sudah masuk ke Kop Laporan) -->
+<div class="row g-3 mb-4 no-print">
   <div class="col-md-6">
     <div class="card stat-card">
       <div class="card-body">
@@ -118,52 +145,61 @@ require_once __DIR__ . '/../includes/header.php';
   </div>
 </div>
 
-<div class="card">
+<div class="card print-card">
   <div class="card-body p-0">
     <?php if (empty($daftar_transaksi)): ?>
-      <div class="p-4 text-center text-muted">
+      <div class="p-4 text-center text-muted print-empty">
         Tidak ada transaksi valid (confirmed/ongoing/completed) pada bulan <?= e($nama_bulan[$bulan]) ?> <?= $tahun ?>.
       </div>
     <?php else: ?>
-      <div class="table-responsive">
-        <table class="table table-bordered table-hover align-middle mb-0">
+      <div class="table-responsive print-table-wrap">
+        <table class="table table-bordered table-hover align-middle mb-0 report-table">
           <thead class="table-dark">
             <tr>
-              <th>No</th>
-              <th>ID Booking</th>
+              <th class="text-center" style="width: 42px;">No</th>
+              <th class="text-center" style="width: 60px;">ID</th>
               <th>Owner</th>
               <th>Hewan</th>
               <th>Paket</th>
               <th>Caretaker</th>
-              <th>Periode</th>
-              <th>Status</th>
-              <th class="text-end">Total Biaya</th>
+              <th class="text-center">Periode</th>
+              <th class="text-center">Status</th>
+              <th class="text-end text-nowrap">Total Biaya</th>
             </tr>
           </thead>
           <tbody>
             <?php foreach ($daftar_transaksi as $idx => $trx): ?>
               <tr>
-                <td><?= $idx + 1 ?></td>
-                <td>#<?= (int)$trx['id'] ?></td>
+                <td class="text-center"><?= $idx + 1 ?></td>
+                <td class="text-center fw-semibold">#<?= (int)$trx['id'] ?></td>
                 <td><?= e($trx['owner_name']) ?></td>
                 <td><?= e($trx['pet_name']) ?></td>
                 <td><?= e($trx['package_name']) ?></td>
                 <td><?= e($trx['caretaker_name'] ?: '-') ?></td>
-                <td class="small"><?= e($trx['start_date']) ?> s/d <?= e($trx['end_date']) ?></td>
-                <td><?= badge_status($trx['status']) ?></td>
-                <td class="text-end fw-semibold"><?= rupiah($trx['total_price']) ?></td>
+                <td class="text-center small text-nowrap"><?= e($trx['start_date']) ?><br><span class="text-muted">s/d</span> <?= e($trx['end_date']) ?></td>
+                <td class="text-center"><?= badge_status($trx['status']) ?></td>
+                <td class="text-end fw-semibold text-nowrap"><?= rupiah($trx['total_price']) ?></td>
               </tr>
             <?php endforeach; ?>
           </tbody>
           <tfoot>
             <tr class="table-light fw-bold">
               <td colspan="8" class="text-end">Total Pendapatan Periode <?= e($nama_bulan[$bulan]) ?> <?= $tahun ?></td>
-              <td class="text-end fs-6 text-primary"><?= rupiah($total_pendapatan) ?></td>
+              <td class="text-end fs-6 text-primary text-nowrap"><?= rupiah($total_pendapatan) ?></td>
             </tr>
           </tfoot>
         </table>
       </div>
     <?php endif; ?>
+  </div>
+</div>
+
+<!-- Blok Pengesahan / Tanda Tangan (Hanya Tampil saat Print) -->
+<div class="print-signature">
+  <div class="print-signature-box">
+    <div>Dicetak pada: <?= e($tanggal_cetak) ?></div>
+    <div class="mb-5">Mengetahui,<br><strong>Administrator PawLog</strong></div>
+    <div class="print-signature-name"><?= e($_SESSION['name'] ?? 'Admin PawLog') ?></div>
   </div>
 </div>
 
