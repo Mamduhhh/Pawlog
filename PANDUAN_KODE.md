@@ -69,7 +69,7 @@ Setiap file CRUD memiliki blok proses `POST` di bagian atas (sebelum HTML) denga
 | **`packages`** | `admin/packages.php` | `index.php`, `admin/packages.php`, `owner/bookings.php` | `admin/packages.php` | `admin/packages.php` *(RESTRICT)* |
 | **`pets`** | `owner/pets.php` | `owner/dashboard.php`, `owner/pets.php`, `owner/care_instructions.php`, `owner/bookings.php`, `caretaker/dashboard.php`, `caretaker/pet_detail.php` | `owner/pets.php` | `owner/pets.php` *(CASCADE)* |
 | **`care_instructions`** | `owner/care_instructions.php` | `owner/care_instructions.php`, `caretaker/pet_detail.php` | `owner/care_instructions.php` | `owner/care_instructions.php` |
-| **`bookings`** | `owner/bookings.php` | `admin/dashboard.php`, `admin/bookings.php`, `admin/report.php`, `owner/dashboard.php`, `owner/bookings.php`, `owner/view_logs.php`, `caretaker/dashboard.php`, `caretaker/pet_detail.php`, `caretaker/care_logs.php` | `admin/bookings.php` *(status & caretaker)*, `owner/bookings.php` *(batalkan saat pending)* | `admin/bookings.php`, `owner/bookings.php` *(hapus saat pending)* |
+| **`bookings`** | `owner/bookings.php` | `admin/dashboard.php`, `admin/bookings.php`, `admin/report.php`, `owner/dashboard.php`, `owner/bookings.php`, `owner/view_logs.php`, `caretaker/dashboard.php`, `caretaker/pet_detail.php`, `caretaker/care_logs.php` | `admin/bookings.php` *(status & caretaker)*, `admin/packages.php` *(sinkron harga saat pending)*, `owner/bookings.php` *(batalkan saat pending)* | `admin/bookings.php`, `owner/bookings.php` *(hapus saat pending)* |
 | **`daily_care_logs`** | `caretaker/care_logs.php` | `owner/dashboard.php`, `owner/view_logs.php`, `caretaker/care_logs.php` | `caretaker/care_logs.php` | `caretaker/care_logs.php` |
 
 ---

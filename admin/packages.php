@@ -38,13 +38,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         // === UPDATE ===
-        // Memperbarui data paket penitipan berdasarkan id
-        $stmt = mysqli_prepare($koneksi, 'UPDATE packages SET name = ?, description = ?, price_per_day = ? WHERE id = ?');
-        mysqli_stmt_bind_param($stmt, 'ssdi', $name, $description, $price_per_day, $id);
-        mysqli_stmt_execute($stmt);
-        mysqli_stmt_close($stmt);
+        // Memperbarui data paket penitipan sekaligus menyesuaikan total_price pada booking yang masih berstatus 'pending'
+        // (Booking yang sudah confirmed/ongoing/completed tetap terkunci agar riwayat transaksi akurat)
+        mysqli_begin_transaction($koneksi);
+        try {
+            $stmt = mysqli_prepare($koneksi, 'UPDATE packages SET name = ?, description = ?, price_per_day = ? WHERE id = ?');
+            mysqli_stmt_bind_param($stmt, 'ssdi', $name, $description, $price_per_day, $id);
+            mysqli_stmt_execute($stmt);
+            mysqli_stmt_close($stmt);
 
-        set_flash('success', 'Data paket penitipan berhasil diperbarui.');
+            $sql_sync = "UPDATE bookings
+                         SET total_price = GREATEST(1, DATEDIFF(end_date, start_date)) * ?
+                         WHERE package_id = ? AND status = 'pending'";
+            $stmt_sync = mysqli_prepare($koneksi, $sql_sync);
+            mysqli_stmt_bind_param($stmt_sync, 'di', $price_per_day, $id);
+            mysqli_stmt_execute($stmt_sync);
+            $booking_terdampak = mysqli_stmt_affected_rows($stmt_sync);
+            mysqli_stmt_close($stmt_sync);
+
+            mysqli_commit($koneksi);
+
+            $info_sync = $booking_terdampak > 0
+                ? ' (' . $booking_terdampak . ' booking berstatus pending ikut disesuaikan dengan harga baru.)'
+                : '';
+            set_flash('success', 'Data paket penitipan berhasil diperbarui.' . $info_sync);
+        } catch (mysqli_sql_exception $e) {
+            mysqli_rollback($koneksi);
+            set_flash('danger', 'Gagal memperbarui data paket penitipan.');
+        }
         redirect('admin/packages.php');
     }
 
